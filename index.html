@@ -36,44 +36,93 @@
   <!-- Main Container -->
   <main class="main-content">
     
-    <!-- Hero Gateway Section with Spiral Eyes Character (Matching Sketch) -->
-    <section class="gateway-hero" id="gateway-hero">
-      <div class="spiral-main-menu-card">
+    <!-- Hero Gateway Section: Spiral Eyes & Text Boxes (Matching Sketch Concept) -->
+    <section class="gateway-hero spiral-eyes-gateway" id="gateway-hero">
+      <div class="spiral-gateway-container">
         
-        <div class="spiral-visual-stage">
-          <img src="assets/backgrounds/spiral_mind_vibe.jpg" alt="Hypnotic Spiral Eyes" class="spiral-character-art">
-
-          <!-- SVG Ray lines coming directly out of the spiral eyes -->
-          <svg class="eye-rays-canvas" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <!-- Left Eye Ray -->
-            <line x1="44" y1="39" x2="16" y2="24" class="eye-beam-line beam-left-line" />
-            <circle cx="44" cy="39" r="2" class="eye-pulsing-node" />
-
-            <!-- Right Eye Ray -->
-            <line x1="58" y1="32" x2="74" y2="76" class="eye-beam-line beam-right-line" />
-            <circle cx="58" cy="32" r="2" class="eye-pulsing-node" />
-          </svg>
-
-          <!-- Text Box 1 coming out of left eye: Find your vibe -->
-          <div class="eye-callout-anchor anchor-left">
-            <button class="eye-speech-box box-find-vibe" id="btn-yes-vibe">
-              <span class="box-badge">✨ CHOOSE MOOD</span>
-              <span class="box-main-text">Find your vibe</span>
-            </button>
-          </div>
-
-          <!-- Text Box 2 coming out of right eye: i don't have a specific vibe -->
-          <div class="eye-callout-anchor anchor-right">
-            <button class="eye-speech-box box-no-vibe" id="btn-no-mood">
-              <span class="box-badge">🎲 UNCERTAIN?</span>
-              <span class="box-main-text">i don't have a specific vibe</span>
-            </button>
-          </div>
+        <!-- Top Caption Banner -->
+        <div class="gateway-header-banner">
+          <span class="hero-tag">FILM CURATION BY MOOD & AMBIENT SOUNDSCAPES</span>
+          <h1 class="hero-title">Overwhelmed by choices? Pick a frequency from within.</h1>
         </div>
 
-        <div class="spiral-menu-footer">
-          <span class="hero-tag">FILM CURATION BY MOOD & AMBIENT SOUNDSCAPES</span>
-          <h2 class="spiral-headline">Overwhelmed by choices? Pick a frequency from within.</h2>
+        <!-- Hypnotic Spiral Eyes & Interactive Decision Stage -->
+        <div class="spiral-interactive-stage">
+          
+          <!-- Background Atmospheric Glow -->
+          <div class="spiral-aura-glow"></div>
+
+          <!-- Connecting Ray Canvas (SVG) -->
+          <svg class="spiral-ray-svg" viewBox="0 0 1000 460" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="rayGradGold" x1="100%" y1="50%" x2="0%" y2="50%">
+                <stop offset="0%" stop-color="#FFD700" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#FFA000" stop-opacity="0.3" />
+              </linearGradient>
+              <linearGradient id="rayGradNeon" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#FF2E93" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#FF6584" stop-opacity="0.3" />
+              </linearGradient>
+            </defs>
+
+            <!-- Ray connecting Left Spiral Eye to Left Box -->
+            <path d="M 430,230 C 340,230 280,210 190,215" class="ray-beam ray-beam-gold" />
+            <circle cx="430" cy="230" r="5" class="ray-pulse-node node-gold" />
+            
+            <!-- Ray connecting Right Spiral Eye to Right Box -->
+            <path d="M 570,230 C 660,230 720,250 810,255" class="ray-beam ray-beam-neon" />
+            <circle cx="570" cy="230" r="5" class="ray-pulse-node node-neon" />
+          </svg>
+
+          <!-- Left Text Box: Find your vibe (Emerging from Left Eye) -->
+          <div class="decision-box-wrapper box-wrapper-left">
+            <button class="eye-speech-box box-find-vibe" id="btn-yes-vibe" aria-label="Find your vibe">
+              <span class="box-badge">✨ CHOOSE MOOD</span>
+              <span class="box-main-text">Find your vibe</span>
+              <span class="box-sub-hint">Browse 9 curated frequencies & soundscapes →</span>
+            </button>
+          </div>
+
+          <!-- Center Stage: The Hypnotic Spiral Eyes Pair -->
+          <div class="spiral-eyes-core">
+            <!-- Left Spiral Eye -->
+            <div class="spiral-eye-unit eye-unit-left">
+              <div class="eye-orbit-frame">
+                <svg class="spiral-eye-svg" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="56" class="spiral-eye-bg" />
+                  <g class="spiral-coil-group spin-clockwise">
+                    <path d="M 60.0,60.0 L 60.3,60.0 L 60.5,60.2 L 60.7,60.3 L 60.9,60.6 L 61.0,60.9 L 61.0,61.2 L 61.0,61.6 L 60.8,62.0 L 60.6,62.3 L 60.3,62.7 L 59.9,62.9 L 59.4,63.1 L 58.9,63.3 L 58.3,63.3 L 57.6,63.2 L 57.0,63.0 L 56.4,62.7 L 55.8,62.3 L 55.3,61.8 L 54.8,61.1 L 54.4,60.4 L 54.2,59.5 L 54.0,58.6 L 54.0,57.6 L 54.2,56.7 L 54.6,55.7 L 55.1,54.8 L 55.7,53.9 L 56.6,53.1 L 57.5,52.4 L 58.6,51.8 L 59.8,51.5 L 61.1,51.3 L 62.4,51.3 L 63.8,51.5 L 65.1,51.9 L 66.4,52.5 L 67.7,53.4 L 68.8,54.4 L 69.7,55.7 L 70.5,57.1 L 71.1,58.6 L 71.5,60.2 L 71.6,62.0 L 71.4,63.7 L 71.0,65.5 L 70.3,67.2 L 69.3,68.8 L 68.1,70.2 L 66.7,71.5 L 65.0,72.6 L 63.2,73.5 L 61.2,74.1 L 59.1,74.4 L 57.0,74.3 L 54.8,74.0 L 52.7,73.3 L 50.6,72.3 L 48.8,71.0 L 47.1,69.4 L 45.6,67.5 L 44.4,65.4 L 43.5,63.1 L 42.9,60.7 L 42.8,58.2 L 43.0,55.6 L 43.5,53.1 L 44.5,50.6 L 45.8,48.3 L 47.5,46.1 L 49.5,44.2 L 51.8,42.6 L 54.4,41.4 L 57.1,40.5 L 60.0,40.0 L 63.0,40.0 L 65.9,40.3 L 68.9,41.2 L 71.7,42.5 L 74.3,44.1 L 76.6,46.2 L 78.7,48.7 L 80.4,51.4 L 81.7,54.4 L 82.5,57.6 L 82.9,61.0 L 82.8,64.3 L 82.2,67.7 L 81.0,71.0 L 79.4,74.1 L 77.3,77.0 L 74.8,79.5 L 71.9,81.7 L 68.7,83.5 L 65.3,84.8 L 61.6,85.5 L 57.8,85.8 L 54.0,85.4 L 50.3,84.5 L 46.7,83.1 L 43.3,81.1 L 40.2,78.6 L 37.4,75.7 L 35.2,72.3 L 33.4,68.7 L 32.1,64.7 L 31.5,60.6 L 31.4,56.4 L 32.0,52.2 L 33.2,48.1 L 35.0,44.1 L 37.4,40.5 L 40.3,37.2 L 43.7,34.3 L 47.5,32.0 L 51.7,30.2 L 56.1,29.0 L 60.7,28.5 L 65.3,28.7 L 69.9,29.6 L 74.3,31.1 L 78.6,33.3 L 82.5,36.1 L 85.9,39.5 L 88.9,43.3 L 91.2,47.6 L 93.0,52.3 L 94.0,57.1 L 94.3,62.2 L 93.9,67.2 L 92.7,72.2 L 90.8,77.0 L 88.3,81.4 L 85.0,85.5 L 81.2,89.1 L 76.8,92.1 L 72.0,94.5 L 66.9,96.1 L 61.6,97.0 L 56.1,97.1 L 50.6,96.4 L 45.3,94.9 L 40.2,92.6 L 35.5,89.6 L 31.3,85.9 L 27.6,81.5 L 24.5,76.7 L 22.2,71.4 L 20.7,65.8 L 20.0,60.0 L 20.2,54.1 L 21.2,48.3 L 23.1,42.6 L 25.8,37.3 L 29.3,32.3 L 33.5,27.9 L 38.3,24.2 L 43.7,21.2 L 49.5,18.9 L 55.5,17.6 L 61.8,17.1 L 68.1,17.6 L 74.3,19.0 L 80.3,21.2 L 85.9,24.4 L 91.0,28.4 L 95.5,33.1 L 99.3,38.4 L 102.2,44.3 L 104.3,50.6 L 105.5,57.1 L 105.7,63.8 L 104.9,70.5 L 103.1,77.1 L 100.4,83.3 L 96.8,89.2 L 92.3,94.4 L 87.1,99.0 L 81.2,102.8 L 74.8,105.7" class="spiral-path spiral-gold" />
+                  </g>
+                  <circle cx="60" cy="60" r="7" class="spiral-center-node node-gold-glow" />
+                </svg>
+                <div class="eye-label-sub">Left Spiral</div>
+              </div>
+            </div>
+
+            <!-- Right Spiral Eye -->
+            <div class="spiral-eye-unit eye-unit-right">
+              <div class="eye-orbit-frame">
+                <svg class="spiral-eye-svg" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="56" class="spiral-eye-bg" />
+                  <g class="spiral-coil-group spin-counterclockwise">
+                    <path d="M 60.0,60.0 L 60.3,60.0 L 60.5,60.2 L 60.7,60.3 L 60.9,60.6 L 61.0,60.9 L 61.0,61.2 L 61.0,61.6 L 60.8,62.0 L 60.6,62.3 L 60.3,62.7 L 59.9,62.9 L 59.4,63.1 L 58.9,63.3 L 58.3,63.3 L 57.6,63.2 L 57.0,63.0 L 56.4,62.7 L 55.8,62.3 L 55.3,61.8 L 54.8,61.1 L 54.4,60.4 L 54.2,59.5 L 54.0,58.6 L 54.0,57.6 L 54.2,56.7 L 54.6,55.7 L 55.1,54.8 L 55.7,53.9 L 56.6,53.1 L 57.5,52.4 L 58.6,51.8 L 59.8,51.5 L 61.1,51.3 L 62.4,51.3 L 63.8,51.5 L 65.1,51.9 L 66.4,52.5 L 67.7,53.4 L 68.8,54.4 L 69.7,55.7 L 70.5,57.1 L 71.1,58.6 L 71.5,60.2 L 71.6,62.0 L 71.4,63.7 L 71.0,65.5 L 70.3,67.2 L 69.3,68.8 L 68.1,70.2 L 66.7,71.5 L 65.0,72.6 L 63.2,73.5 L 61.2,74.1 L 59.1,74.4 L 57.0,74.3 L 54.8,74.0 L 52.7,73.3 L 50.6,72.3 L 48.8,71.0 L 47.1,69.4 L 45.6,67.5 L 44.4,65.4 L 43.5,63.1 L 42.9,60.7 L 42.8,58.2 L 43.0,55.6 L 43.5,53.1 L 44.5,50.6 L 45.8,48.3 L 47.5,46.1 L 49.5,44.2 L 51.8,42.6 L 54.4,41.4 L 57.1,40.5 L 60.0,40.0 L 63.0,40.0 L 65.9,40.3 L 68.9,41.2 L 71.7,42.5 L 74.3,44.1 L 76.6,46.2 L 78.7,48.7 L 80.4,51.4 L 81.7,54.4 L 82.5,57.6 L 82.9,61.0 L 82.8,64.3 L 82.2,67.7 L 81.0,71.0 L 79.4,74.1 L 77.3,77.0 L 74.8,79.5 L 71.9,81.7 L 68.7,83.5 L 65.3,84.8 L 61.6,85.5 L 57.8,85.8 L 54.0,85.4 L 50.3,84.5 L 46.7,83.1 L 43.3,81.1 L 40.2,78.6 L 37.4,75.7 L 35.2,72.3 L 33.4,68.7 L 32.1,64.7 L 31.5,60.6 L 31.4,56.4 L 32.0,52.2 L 33.2,48.1 L 35.0,44.1 L 37.4,40.5 L 40.3,37.2 L 43.7,34.3 L 47.5,32.0 L 51.7,30.2 L 56.1,29.0 L 60.7,28.5 L 65.3,28.7 L 69.9,29.6 L 74.3,31.1 L 78.6,33.3 L 82.5,36.1 L 85.9,39.5 L 88.9,43.3 L 91.2,47.6 L 93.0,52.3 L 94.0,57.1 L 94.3,62.2 L 93.9,67.2 L 92.7,72.2 L 90.8,77.0 L 88.3,81.4 L 85.0,85.5 L 81.2,89.1 L 76.8,92.1 L 72.0,94.5 L 66.9,96.1 L 61.6,97.0 L 56.1,97.1 L 50.6,96.4 L 45.3,94.9 L 40.2,92.6 L 35.5,89.6 L 31.3,85.9 L 27.6,81.5 L 24.5,76.7 L 22.2,71.4 L 20.7,65.8 L 20.0,60.0 L 20.2,54.1 L 21.2,48.3 L 23.1,42.6 L 25.8,37.3 L 29.3,32.3 L 33.5,27.9 L 38.3,24.2 L 43.7,21.2 L 49.5,18.9 L 55.5,17.6 L 61.8,17.1 L 68.1,17.6 L 74.3,19.0 L 80.3,21.2 L 85.9,24.4 L 91.0,28.4 L 95.5,33.1 L 99.3,38.4 L 102.2,44.3 L 104.3,50.6 L 105.5,57.1 L 105.7,63.8 L 104.9,70.5 L 103.1,77.1 L 100.4,83.3 L 96.8,89.2 L 92.3,94.4 L 87.1,99.0 L 81.2,102.8 L 74.8,105.7" class="spiral-path spiral-neon" />
+                  </g>
+                  <circle cx="60" cy="60" r="7" class="spiral-center-node node-neon-glow" />
+                </svg>
+                <div class="eye-label-sub">Right Spiral</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Text Box: i don't have a specific vibe (Emerging from Right Eye) -->
+          <div class="decision-box-wrapper box-wrapper-right">
+            <button class="eye-speech-box box-no-vibe" id="btn-no-mood" aria-label="i don't have a specific vibe">
+              <span class="box-badge">🎲 NO SPECIFIC MOOD</span>
+              <span class="box-main-text">i don't have a specific vibe</span>
+              <span class="box-hint">Surprise me with Today's Top 5 Picks →</span>
+            </button>
+          </div>
+
         </div>
 
       </div>
