@@ -49,8 +49,10 @@ def render_animation():
     scene.render.ffmpeg.format = "MPEG4"
     scene.render.ffmpeg.codec = "H264"
     scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
-    scene.render.resolution_x = 1280
-    scene.render.resolution_y = 720
+    scene.eevee.taa_render_samples = 8
+    scene.eevee.use_raytracing = False
+    scene.render.resolution_x = 960
+    scene.render.resolution_y = 540
     scene.render.filepath = os.path.join(RENDERS_DIR, "beaute_nurture_tour.mp4")
     bpy.ops.render.render(animation=True)
     print(f"Rendered animation: {scene.render.filepath}")
@@ -58,9 +60,12 @@ def render_animation():
 
 if __name__ == "__main__":
     argv = sys.argv
-    args = argv[argv.index("--") + 1 :] if "--" in argv else ["previews"]
-    mode = args[0] if args else "previews"
+    args = argv[argv.index("--") + 1 :] if "--" in argv else ["all"]
+    mode = args[0] if args else "all"
     if mode == "anim":
         render_animation()
+    elif mode == "previews":
+        render_previews()
     else:
         render_previews()
+        render_animation()

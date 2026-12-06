@@ -69,6 +69,8 @@ def make_principled_mat(
     bsdf.inputs["IOR"].default_value = ior
     bsdf.inputs["Transmission Weight"].default_value = transmission
     bsdf.inputs["Alpha"].default_value = alpha
+    if alpha < 1.0:
+        mat.surface_render_method = "BLENDED"
     if emission_color is not None and emission_strength > 0.0:
         bsdf.inputs["Emission Color"].default_value = emission_color
         bsdf.inputs["Emission Strength"].default_value = emission_strength
@@ -1104,7 +1106,7 @@ def setup_lighting_and_animation(mats, hero_pivot, stool_pivot):
     cam_tour = add_camera("Cam_Tour", (-1.8, -6.4, 6.8), cam_target, col, lens=30.0)
     add_camera("Cam_Iso_FrontLeft", (-1.8, -6.4, 6.8), cam_target, col, lens=30.0)
     add_camera("Cam_Iso_FrontRight", (9.2, -6.2, 6.8), cam_target, col, lens=30.0)
-    add_camera("Cam_Entrance_Interior", (3.65, -4.6, 2.05), cam_target, col, lens=28.0)
+    add_camera("Cam_Entrance_Interior", (3.65, -5.60, 2.25), cam_target, col, lens=28.0)
     scene.camera = cam_tour
 
     # --- Keyframe Animation (Frames 1..180 @ 30fps = 6.0s) ---
@@ -1115,7 +1117,7 @@ def setup_lighting_and_animation(mats, hero_pivot, stool_pivot):
     # 1) Smooth 4-point architectural camera flythrough (clear cutaway views throughout)
     cam_keyframes = [
         (1, (-1.80, -6.40, 6.80), (3.65, 2.80, 1.15)),
-        (55, (3.65, -4.55, 2.05), (3.65, 2.95, 1.25)),
+        (55, (3.65, -5.60, 2.25), (3.65, 2.95, 1.35)),
         (115, (9.20, -6.20, 6.80), (3.65, 2.85, 1.15)),
         (180, (3.65, -4.80, 8.40), (3.65, 2.95, 1.05)),
     ]
