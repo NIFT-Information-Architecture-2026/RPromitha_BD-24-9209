@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Vibe — Vintage Case Study &amp; Layouts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #100c09;
+      --paper-ivory: #efe2c4;
+      --paper-line: rgba(122, 84, 48, 0.22);
+      --paper-margin: rgba(168, 66, 52, 0.35);
+      --ink-dark: #231810;
+      --ink-muted: #57412f;
+      --gold: #d9a043;
+      --cream: #f5ecd8;
+      --cream-muted: #cbbba0;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--cream);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 30%, rgba(40, 26, 14, 0.45) 0%, rgba(8, 6, 4, 0.88) 90%),
+        linear-gradient(180deg, rgba(16, 12, 8, 0.65) 0%, rgba(12, 9, 6, 0.82) 100%),
+        url('assets/backgrounds/vintage_film_parchment.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Navbar */
+    .navbar {
+      background: rgba(18, 13, 10, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(217, 160, 67, 0.28);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--cream);
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(217, 160, 67, 0.3);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover, .nav-pill.active {
+      background: rgba(217, 160, 67, 0.2);
+      border-color: var(--gold);
+      color: #fff6e3;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* Taped Vintage Lined Notebook Paper Sheet */
+    .lined-paper {
+      position: relative;
+      background-color: var(--paper-ivory);
+      background-image:
+        linear-gradient(90deg, transparent 46px, var(--paper-margin) 47px, transparent 48px),
+        repeating-linear-gradient(transparent, transparent 27px, var(--paper-line) 28px);
+      color: var(--ink-dark);
+      border-radius: 4px;
+      padding: 2rem 2rem 2rem 3.8rem;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65), inset 0 0 38px rgba(139, 94, 43, 0.24);
+      border: 1px solid rgba(156, 118, 72, 0.45);
+    }
+
+    .tape-tl, .tape-br, .tape-top {
+      position: absolute;
+      background: rgba(247, 238, 212, 0.62);
+      border: 1px solid rgba(190, 165, 118, 0.4);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+    }
+
+    .tape-tl {
+      width: 96px;
+      height: 24px;
+      top: -10px;
+      left: 22px;
+      transform: rotate(-18deg);
+    }
+
+    .tape-br {
+      width: 96px;
+      height: 24px;
+      bottom: -10px;
+      right: 22px;
+      transform: rotate(-18deg);
+    }
+
+    .tape-top {
+      width: 78px;
+      height: 18px;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+    }
+
+    /* Scrapbook Desk Frame */
+    .scrapbook-board {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(16, 11, 8, 0.78) 0%, rgba(28, 19, 13, 0.74) 100%),
+        url('assets/backgrounds/vintage_scrapbook_paper.jpg') center / cover no-repeat;
+      border: 1.5px solid rgba(217, 160, 67, 0.38);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Section Headings */
+    .sec-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .sec-title-dark {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--ink-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    /* Hero Grid: Lined Paper Brief + Retro Gold Camera Interactive Prototype */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      margin-top: 1.3rem;
+    }
+
+    .meta-note {
+      background: rgba(255, 250, 238, 0.7);
+      border: 1px dashed rgba(122, 84, 48, 0.45);
+      padding: 0.75rem 0.9rem;
+      border-radius: 4px;
+    }
+
+    .meta-note strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .meta-note span {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    /* Retro Gold Camera Prototype Frame (Exact Measured LCD Box: 24% left, 7.2% top, 60.8% width, 53.6% height) */
+    .camera-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .camera-shell {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 663 / 992;
+      filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.78));
+    }
+
+    .camera-body-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 26px;
+      object-fit: cover;
+      user-select: none;
+    }
+
+    .camera-lcd {
+      position: absolute;
+      left: 24.0%;
+      top: 7.2%;
+      width: 60.8%;
+      height: 53.6%;
+      background-color: #15110e;
+      background-image:
+        linear-gradient(180deg, rgba(16, 12, 9, 0.72), rgba(22, 16, 12, 0.86)),
+        url('assets/backgrounds/vintage_film_parchment.jpg');
+      background-size: cover;
+      border-radius: 4px;
+      overflow-y: auto;
+      padding: 10px;
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .camera-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .cam-tab {
+      background: rgba(24, 18, 14, 0.88);
+      border: 1px solid rgba(217, 160, 67, 0.35);
+      color: var(--cream);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cam-tab.active {
+      background: var(--gold);
+      color: #16100b;
+      border-color: var(--gold);
+    }
+
+    /* Polaroid Cards & Vintage Notes */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .polaroid-note {
+      position: relative;
+      background: #f5ebd4;
+      color: var(--ink-dark);
+      padding: 1.5rem 1.25rem 1.35rem;
+      border-radius: 3px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(176, 138, 84, 0.45);
+    }
+
+    .polaroid-note h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      margin: 0.4rem 0;
+    }
+
+    .polaroid-note p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(35, 24, 16, 0.1);
+      color: var(--ink-dark);
+    }
+
+    /* 6-Screen Storyboard Cards */
+    .storyboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+    }
+
+    .screen-frame-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(28, 21, 16, 0.92), rgba(16, 12, 9, 0.96));
+      border: 1.5px solid rgba(217, 160, 67, 0.38);
+      border-radius: 22px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .mini-screen {
+      background-color: #16120e;
+      background-image:
+        linear-gradient(180deg, rgba(16, 12, 9, 0.74), rgba(18, 13, 10, 0.88)),
+        url('assets/backgrounds/vintage_film_parchment.jpg');
+      background-size: cover;
+      border: 2px solid rgba(217, 160, 67, 0.35);
+      border-radius: 18px;
+      padding: 1rem;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--cream);
+    }
+
+    .vibe-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .vibe-chip {
+      background: rgba(244, 232, 206, 0.08);
+      border: 1px solid rgba(244, 232, 206, 0.25);
+      border-radius: 8px;
+      padding: 0.45rem 0.4rem;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      color: var(--cream);
+    }
+
+    .vibe-chip.selected {
+      border-color: var(--gold);
+      background: rgba(217, 160, 67, 0.22);
+    }
+
+    .top5-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .top5-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      padding: 0 1.4rem;
+    }
+
+    .mini-poster {
+      height: 92px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 232, 206, 0.28);
+      padding: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      font-family: var(--font-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .p1 { background: linear-gradient(155deg, #4b2a1f, #140f0c); }
+    .p2 { background: linear-gradient(155deg, #1f3246, #0d1218); }
+    .p3 { background: linear-gradient(155deg, #3c223f, #120c14); }
+    .p4 { background: linear-gradient(155deg, #253b2c, #0d1410); }
+    .p5 { background: linear-gradient(155deg, #4d3719, #15100a); }
+
+    /* User Flow Swimlanes */
+    .flow-lane {
+      background: rgba(255, 249, 235, 0.85);
+      border: 1px solid rgba(139, 94, 43, 0.35);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.9rem;
+      color: var(--ink-dark);
+      transition: opacity 0.2s ease;
+    }
+
+    .flow-nodes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+    }
+
+    .flow-node {
+      background: #fff9ec;
+      border: 1px solid rgba(139, 94, 43, 0.45);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .lcd-btn {
+      width: 100%;
+      background: rgba(244, 232, 206, 0.1);
+      border: 1px solid rgba(217, 160, 67, 0.5);
+      color: var(--cream);
+      padding: 0.45rem 0.5rem;
+      border-radius: 8px;
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .lcd-btn:hover {
+      background: rgba(217, 160, 67, 0.28);
+    }
+
+    .lcd-back {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(244, 232, 206, 0.3);
+      color: var(--cream);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">🎬 MOVIE VIBE</a>
+      <nav class="nav-links">
+        <a href="#problem" class="nav-pill">Problem Solving</a>
+        <a href="#solution" class="nav-pill">6 Layouts</a>
+        <a href="#audience" class="nav-pill">Target Audience</a>
+        <a href="#process" class="nav-pill">Design Process</a>
+        <a href="#flow" class="nav-pill">User Flow</a>
+        <button id="btn-sound" onclick="toggleSoundscape()" class="nav-pill">🔇 Soundscape: OFF</button>
+        <a href="index.html" class="nav-pill active">← Back to Live App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO: VINTAGE LINED PAPER CASE STUDY INTRO + RETRO GOLD CAMERA INTERACTIVE PROTOTYPE -->
+    <section class="scrapbook-board">
+      <div class="hero-grid">
+        <div class="lined-paper">
+          <div class="tape-tl"></div>
+          <div class="tape-br"></div>
+          <span class="tag-badge">UX/UI Case Study · Film Journal Concept</span>
+          <h1 class="sec-title-dark" style="margin-top: 0.6rem;">MOVIE VIBE: Emotion-First Cinema Discovery</h1>
+          <p style="font-size: 0.96rem; color: var(--ink-muted);">
+            Designed around four hand-drawn notebook layouts and a tactile, analog cinema aesthetic: <strong>Dark Cinematic Mode</strong>, <strong>Editorial Serif typography</strong>, <strong>ambient Soundscapes</strong>, and <strong>Vintage 35mm Film &amp; Paper Texture</strong>.
+          </p>
+
+          <div class="meta-strip">
+            <div class="meta-note">
+              <strong>Core Problem</strong>
+              <span>OTT Scroll &amp; Choice Fatigue</span>
+            </div>
+            <div class="meta-note">
+              <strong>Key Constraint</strong>
+              <span>9 Vibes → Top 5 Picks</span>
+            </div>
+            <div class="meta-note">
+              <strong>Social Layer</strong>
+              <span>Polaroid Drops &amp; Reviews</span>
+            </div>
+            <div class="meta-note">
+              <strong>Aesthetic Motifs</strong>
+              <span>35mm Film · Lined Paper · Retro Cam</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Prototype Inside Retro Gold Samsung Camera -->
+        <div class="camera-stage">
+          <div class="camera-shell">
+            <img src="assets/backgrounds/retro_gold_camera.jpg" alt="Retro Gold Camera Viewfinder Frame" class="camera-body-img" />
+            <div class="camera-lcd" id="camera-lcd"></div>
+          </div>
+          <div class="camera-controls-bar">
+            <button class="cam-tab active" data-screen="main" onclick="setScreen('main')">1. Main</button>
+            <button class="cam-tab" data-screen="vibes" onclick="setScreen('vibes')">2. Vibes</button>
+            <button class="cam-tab" data-screen="top5" onclick="setScreen('top5')">3. Top 5</button>
+            <button class="cam-tab" data-screen="card" onclick="setScreen('card')">4. Card</button>
+            <button class="cam-tab" data-screen="drops" onclick="setScreen('drops')">5. Drops</button>
+            <button class="cam-tab" data-screen="profile" onclick="setScreen('profile')">6. Profile</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. PROBLEM SOLVING -->
+    <section id="problem">
+      <p class="sec-kicker">01 · Problem Solving</p>
+      <h2 class="sec-title">Why Choosing a Movie Feels Exhausting</h2>
+      <div class="grid-4" style="margin-top: 1.2rem;">
+        <article class="polaroid-note">
+          <div class="tape-top"></div>
+          <span class="tag-badge">01 · Overload</span>
+          <h3>Choice Paralysis</h3>
+          <p>Endless OTT carousels push viewers to spend 20+ minutes scrolling before abandoning movie night.</p>
+        </article>
+        <article class="polaroid-note">
+          <div class="tape-top"></div>
+          <span class="tag-badge">02 · Mismatch</span>
+          <h3>Genres ≠ Moods</h3>
+          <p>Labels like "Drama" or "Crime" ignore how a viewer actually feels—such as <em>Low Energy</em> or needing something <em>Comforting</em>.</p>
+        </article>
+        <article class="polaroid-note">
+          <div class="tape-top"></div>
+          <span class="tag-badge">03 · Context</span>
+          <h3>Hollow Star Scores</h3>
+          <p>Raw ratings fail to express emotional moments, like watching a favorite film whenever you feel a little low.</p>
+        </article>
+        <article class="polaroid-note">
+          <div class="tape-top"></div>
+          <span class="tag-badge">04 · Friction</span>
+          <h3>Scattered Watch Info</h3>
+          <p>Users bounce across apps to check runtime, cast, and streaming platform availability (e.g., Hotstar).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. THE SOLUTION IN 6 LAYOUTS -->
+    <section id="solution">
+      <p class="sec-kicker">02 · The Solution in Layouts</p>
+      <h2 class="sec-title">All 6 Hand-Drawn Screens Reimagined</h2>
+
+      <div class="storyboard-grid" style="margin-top: 1.3rem;">
+        <!-- Screen 1 -->
+        <article class="screen-frame-card">
+          <div class="mini-screen">
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--cream-muted);">
+              <span>♪ Soundscapes</span>
+              <span>👤 Profile</span>
+            </div>
+            <div style="text-align:center; padding: 1.2rem 0;">
+              <p style="font-size:0.75rem; letter-spacing:0.2em; color:var(--gold);">MAIN</p>
+              <h3 style="font-family:var(--font-serif); font-size:1.75rem; margin:0.3rem 0 1.2rem;">MOVIE VIBE</h3>
+              <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                <div class="lcd-btn" style="border-color:var(--gold); background:rgba(217,160,67,0.2);">Find Your Vibe</div>
+                <div class="lcd-btn">I Don't have any specific Vibe</div>
+              </div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--cream-muted); text-align:center;">Intent-Driven Entry</div>
+          </div>
+          <div>
+            <p class="sec-kicker">Screen 01 · Main</p>
+            <p style="font-size:0.88rem; color:var(--cream-muted);">Two frictionless paths on launch: pick a mood or jump straight to surprise picks without navigating complex menus.</p>
+          </div>
+        </article>
+
+        <!-- Screen 2 -->
+        <article class="screen-frame-card">
+          <div class="mini-screen">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span class="lcd-back">&lt;</span>
+              <span style="font-family:var(--font-serif); font-weight:700;">Select Your Vibe</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem; margin:0.6rem 0;">
+              <div class="vibe-btn-grid">
+                <div class="vibe-chip selected">Comforting</div>
+                <div class="vibe-chip">Hilarious</div>
+                <div class="vibe-chip">Low Energy</div>
+                <div class="vibe-chip">Horror</div>
+                <div class="vibe-chip">High Energy</div>
+                <div class="vibe-chip">Refreshing</div>
+                <div class="vibe-chip">Family Time</div>
+                <div class="vibe-chip">Weekend Vibe</div>
+              </div>
+              <div class="vibe-chip">In the mood for Love</div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--cream-muted); text-align:center;">9 Emotional &amp; Energy States</div>
+          </div>
+          <div>
+            <p class="sec-kicker">Screen 02 · Vibe Selector</p>
+            <p style="font-size:0.88rem; color:var(--cream-muted);">Replaces rigid genres with 9 relatable mood, energy, and occasion tiles drawn directly from your notebook grid.</p>
+          </div>
+        </article>
+
+        <!-- Screen 3 -->
+        <article class="screen-frame-card">
+          <div class="mini-screen">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span class="lcd-back">&lt;</span>
+              <span style="font-family:var(--font-serif); font-size:0.95rem; font-weight:700;">Here are Today's Top 5 Picks :-</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.6rem; margin:0.8rem 0;">
+              <div class="top5-row-3">
+                <div class="mini-poster p1">#1</div>
+                <div class="mini-poster p2">#2</div>
+                <div class="mini-poster p3">#3</div>
+              </div>
+              <div class="top5-row-2">
+                <div class="mini-poster p4" style="border-color:var(--gold);">#4</div>
+                <div class="mini-poster p5">#5</div>
+              </div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--cream-muted); text-align:center;">3 + 2 Curated Poster Constraint</div>
+          </div>
+          <div>
+            <p class="sec-kicker">Screen 03 · Today's Top 5 Picks</p>
+            <p style="font-size:0.88rem; color:var(--cream-muted);">Caps choices to 5 curated posters in a balanced 3+2 grid, eliminating endless scrolling instantly.</p>
+          </div>
+        </article>
+
+        <!-- Screen 4 -->
+        <article class="screen-frame-card">
+          <div class="mini-screen">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="lcd-back">&lt;</span>
+              <span style="font-family:var(--font-serif); font-weight:700;">Movie Vibe Card</span>
+              <span style="color:var(--gold); font-style:italic; font-size:0.8rem;">#Vibe</span>
+            </div>
+            <div style="text-align:center; space-y:0.4rem;">
+              <div class="mini-poster p1" style="width:74px; height:96px; margin:0.4rem auto;">Poster</div>
+              <div style="display:flex; justify-content:center; gap:0.4rem; margin:0.4rem 0; font-size:0.75rem;">
+                <span style="border:1px solid rgba(244,232,206,0.3); padding:1px 8px; border-radius:4px;">Drama</span>
+                <span style="border:1px solid rgba(244,232,206,0.3); padding:1px 8px; border-radius:4px;">Crime</span>
+              </div>
+              <p style="font-size:0.76rem; color:var(--cream-muted);">★ 5.0 (16k) · #4 · movie · 1h 50 min</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem; margin:0.45rem 0;">
+                <span class="vibe-chip">+ Watchlist</span>
+                <span class="vibe-chip">★ Vibecheck</span>
+              </div>
+              <div style="border:1px solid rgba(244,232,206,0.2); border-radius:6px; padding:0.4rem; font-size:0.75rem; text-align:left; color:var(--cream-muted);">Summary</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem;">
+              <span>Cast: ○ ○ ○</span>
+              <span>🍿 Hotstar · <strong>Drop a Review</strong></span>
+            </div>
+          </div>
+          <div>
+            <p class="sec-kicker">Screen 04 · Movie Vibe Card</p>
+            <p style="font-size:0.88rem; color:var(--cream-muted);">Unifies genres, rating, runtime, Watchlist, Vibecheck, cast, Hotstar streaming badge, and review entry on one card.</p>
+          </div>
+        </article>
+
+        <!-- Screen 5 -->
+        <article class="screen-frame-card">
+          <div class="mini-screen">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span class="lcd-back">&lt;</span>
+              <span style="font-family:var(--font-serif); font-weight:700;">DROPS &amp; REVIEWS</span>
+            </div>
+            <div style="background:rgba(244,232,206,0.92); color:var(--ink-dark); border-radius:4px; padding:0.75rem; margin:0.5rem 0;">
+              <p style="font-size:0.78rem; font-weight:700;">@ananya —</p>
+              <div style="background:linear-gradient(135deg,#2d221c,#14110f); color:var(--cream); height:84px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-style:italic; font-size:0.78rem; margin:0.4rem 0;">
+                Cinematic still (or) video clip
+              </div>
+              <p style="font-family:var(--font-serif); font-style:italic; text-align:center; font-size:0.85rem;">"mind blowing, just watch it".</p>
+              <p style="font-size:0.75rem; margin:0.3rem 0;">Vibecheck — <span style="color:#b87614;">★★★★★</span></p>
+              <p style="font-size:0.75rem;"><strong>Q -</strong> Whenever I feel little low, I watch this movie.</p>
+              <p style="font-size:0.75rem; margin-top:0.35rem; font-weight:700;">♥ 86 likes</p>
+            </div>
+            <div style="font-size:0.75rem; color:var(--cream-muted); text-align:center;">Polaroid &amp; Still Storytelling</div>
+          </div>
+          <div>
+            <p class="sec-kicker">Screen 05 · Drops &amp; Reviews</p>
+            <p style="font-size:0.88rem; color:var(--cream-muted);">Turns reviews into personal cinema keepsakes with stills/clips, punchy quotes, Vibecheck stars, and emotional prompts.</p>
+          </div>
+        </article>
+
+        <!-- Screen 6 -->
+        <article class="screen-frame-card">
+          <div class="mini-screen">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span class="lcd-back">&lt;</span>
+              <span style="font-family:var(--font-serif); font-weight:700;">Profile</span>
+            </div>
+            <div style="font-size:0.78rem; space-y:0.4rem; margin:0.5rem 0;">
+              <p style="margin-bottom:0.35rem;">• You've got <strong style="color:var(--gold);">33 likes</strong> on your drop!</p>
+              <p style="margin-bottom:0.6rem;">• Watch a movie similar to [ &nbsp;&nbsp; ]?</p>
+              <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                <div class="vibe-chip" style="text-align:left;">≡ Select specific language</div>
+                <div class="vibe-chip" style="text-align:left;">≡ My Watchlist</div>
+                <div class="vibe-chip" style="text-align:left;">≡ Collaborations</div>
+                <div class="vibe-chip" style="text-align:left;">≡ Settings</div>
+                <div class="vibe-chip" style="text-align:left;">≡ Logout</div>
+              </div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--cream-muted); text-align:center;">Personalization &amp; Retention Hub</div>
+          </div>
+          <div>
+            <p class="sec-kicker">Screen 06 · Profile</p>
+            <p style="font-size:0.88rem; color:var(--cream-muted);">Surfaces community feedback, similarity nudges, language scoping, Watchlist, and shared Collaborations.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. TARGET AUDIENCE -->
+    <section id="audience">
+      <p class="sec-kicker">03 · Target Audience</p>
+      <h2 class="sec-title">Who Movie Vibe Serves</h2>
+      <div class="grid-3" style="margin-top: 1.2rem;">
+        <article class="polaroid-note">
+          <div class="tape-top"></div>
+          <span class="tag-badge">Primary · Ages 18–35</span>
+          <h3>Overwhelmed Streamers</h3>
+          <p>Viewers unwinding after work or late at night who give up on OTT apps after endless scrolling. Served by <strong>9 Vibes + Top 5 Picks</strong>.</p>
+        </article>
+        <article class="polaroid-note">
+          <div class="tape-top"></div>
+          <span class="tag-badge">Secondary · Cinephiles</span>
+          <h3>Aesthetic Film Lovers</h3>
+          <p>Story-driven viewers who cherish memorable stills, dialogues, and atmospheric mood cues. Served by <strong>Drops &amp; Reviews + Soundscapes</strong>.</p>
+        </article>
+        <article class="polaroid-note">
+          <div class="tape-top"></div>
+          <span class="tag-badge">Tertiary · Groups &amp; Regional</span>
+          <h3>Social &amp; Multi-Language Watchers</h3>
+          <p>Friends, couples, and families syncing on movie night or filtering regional cinema via <strong>Family Time, Collaborations &amp; Language</strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. DESIGN PROCESS -->
+    <section id="process" class="scrapbook-board">
+      <p class="sec-kicker">04 · Design Process</p>
+      <h2 class="sec-title">5-Stage Process &amp; Analog Sensory Direction</h2>
+      <div class="grid-4" style="margin-top: 1.2rem;">
+        <div class="polaroid-note">
+          <span class="tag-badge">Step 01</span>
+          <h3>Empathize</h3>
+          <p>Reframed streaming fatigue as an emotional mismatch rather than a search failure.</p>
+        </div>
+        <div class="polaroid-note">
+          <span class="tag-badge">Step 02</span>
+          <h3>Define IA</h3>
+          <p>Scoped the journey to 6 focused screens so every tap narrows choices intentionally.</p>
+        </div>
+        <div class="polaroid-note">
+          <span class="tag-badge">Step 03</span>
+          <h3>Paper Wireframes</h3>
+          <p>Sketched all layouts by hand to validate hierarchy, the 3+2 Top 5 grid, and Vibe Card density.</p>
+        </div>
+        <div class="polaroid-note">
+          <span class="tag-badge">Step 04–05</span>
+          <h3>Sensory &amp; Prototype</h3>
+          <p>Layered 35mm film parchment, taped lined paper, Editorial Serif, Soundscapes, and gold camera framing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. USER FLOW -->
+    <section id="flow" class="lined-paper">
+      <div class="tape-tl"></div>
+      <div class="tape-br"></div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.8rem; margin-bottom:1.2rem;">
+        <div>
+          <span class="tag-badge">05 · User Flow</span>
+          <h2 class="sec-title-dark" style="margin-top:0.35rem;">End-to-End Navigation &amp; Retention Loops</h2>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <button class="cam-tab active" data-flow="all" onclick="filterFlow('all')">All Paths</button>
+          <button class="cam-tab" data-flow="mood" onclick="filterFlow('mood')">Mood Path</button>
+          <button class="cam-tab" data-flow="drops" onclick="filterFlow('drops')">Drops Loop</button>
+          <button class="cam-tab" data-flow="profile" onclick="filterFlow('profile')">Profile Loop</button>
+        </div>
+      </div>
+
+      <div class="flow-lane" data-lane="mood">
+        <strong>1. Mood-Guided Discovery (Primary)</strong>
+        <div class="flow-nodes">
+          <span class="flow-node">Main</span><span>→</span>
+          <span class="flow-node">Find Your Vibe</span><span>→</span>
+          <span class="flow-node">9-Tile Vibe Selector</span><span>→</span>
+          <span class="flow-node">Today's Top 5 Picks</span><span>→</span>
+          <span class="flow-node">Movie Vibe Card</span><span>→</span>
+          <span class="flow-node">Hotstar / + Watchlist</span>
+        </div>
+      </div>
+
+      <div class="flow-lane" data-lane="mood">
+        <strong>2. Zero-Effort Bypass</strong>
+        <div class="flow-nodes">
+          <span class="flow-node">Main</span><span>→</span>
+          <span class="flow-node">I Don't have any specific Vibe</span><span>→</span>
+          <span class="flow-node">Today's Top 5 Picks</span><span>→</span>
+          <span class="flow-node">Movie Vibe Card</span>
+        </div>
+      </div>
+
+      <div class="flow-lane" data-lane="drops">
+        <strong>3. Community Proof &amp; Review Loop</strong>
+        <div class="flow-nodes">
+          <span class="flow-node">Movie Vibe Card</span><span>→</span>
+          <span class="flow-node">Drop a Review / ★ Vibecheck</span><span>→</span>
+          <span class="flow-node">DROPS &amp; REVIEWS (@ananya)</span><span>→</span>
+          <span class="flow-node">Still/Clip · Quote · Q-Prompt · ♥ Likes</span>
+        </div>
+      </div>
+
+      <div class="flow-lane" data-lane="profile">
+        <strong>4. Profile &amp; Retention Loop</strong>
+        <div class="flow-nodes">
+          <span class="flow-node">Main → Profile Icon</span><span>→</span>
+          <span class="flow-node">33 Likes Alert → Drops</span><span>·</span>
+          <span class="flow-node">Similar to [Title]? → Top 5</span><span>·</span>
+          <span class="flow-node">Language · Watchlist · Collaborations</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const VIBES = ["Comforting", "Hilarious", "Low Energy", "Horror", "High Energy", "Refreshing", "Family Time", "Weekend Vibe", "In the mood for Love"];
+    let currentScreen = "main";
+    let selectedVibe = "Comforting";
+    let watchlisted = true;
+    let likes = 86;
+    let liked = false;
+
+    function setScreen(scr) {
+      currentScreen = scr;
+      document.querySelectorAll('.cam-tab[data-screen]').forEach(b => {
+        b.classList.toggle('active', b.dataset.screen === scr);
+      });
+      renderCameraLcd();
+    }
+
+    function pickVibe(v) {
+      selectedVibe = v;
+      setScreen('top5');
+    }
+
+    function toggleWatch() {
+      watchlisted = !watchlisted;
+      renderCameraLcd();
+    }
+
+    function toggleLike() {
+      liked = !liked;
+      likes = liked ? 87 : 86;
+      renderCameraLcd();
+    }
+
+    function renderCameraLcd() {
+      const el = document.getElementById('camera-lcd');
+      if (currentScreen === 'main') {
+        el.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--cream-muted);">
+            <span>♪ Vibe</span>
+            <button class="lcd-back" onclick="setScreen('profile')">👤</button>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:10px;">
+            <span style="font-size:10px; letter-spacing:2px; color:var(--gold);">MAIN</span>
+            <strong style="font-family:var(--font-serif); font-size:20px;">MOVIE VIBE</strong>
+            <button class="lcd-btn" onclick="setScreen('vibes')">Find Your Vibe</button>
+            <button class="lcd-btn" style="border-color:rgba(244,232,206,0.3);" onclick="setScreen('top5')">I Don't have any specific Vibe</button>
+          </div>
+        `;
+      } else if (currentScreen === 'vibes') {
+        el.innerHTML = `
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+            <button class="lcd-back" onclick="setScreen('main')">&lt;</button>
+            <strong style="font-family:var(--font-serif); font-size:13px;">Choose Vibe</strong>
+          </div>
+          <div class="vibe-btn-grid" style="gap:5px;">
+            ${VIBES.slice(0, 8).map(v => `<button class="lcd-btn" style="padding:6px 4px; font-size:11px;" onclick="pickVibe('${v}')">${v}</button>`).join('')}
+          </div>
+          <button class="lcd-btn" style="margin-top:5px; padding:6px 4px; font-size:11px;" onclick="pickVibe('In the mood for Love')">In the mood for Love</button>
+        `;
+      } else if (currentScreen === 'top5') {
+        el.innerHTML = `
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+            <button class="lcd-back" onclick="setScreen('vibes')">&lt;</button>
+            <strong style="font-family:var(--font-serif); font-size:12px;">Today's Top 5 · ${selectedVibe}</strong>
+          </div>
+          <div class="top5-row-3" style="margin-bottom:6px;">
+            <button class="mini-poster p1" style="height:68px; color:var(--cream); cursor:pointer;" onclick="setScreen('card')">#1</button>
+            <button class="mini-poster p2" style="height:68px; color:var(--cream); cursor:pointer;" onclick="setScreen('card')">#2</button>
+            <button class="mini-poster p3" style="height:68px; color:var(--cream); cursor:pointer;" onclick="setScreen('card')">#3</button>
+          </div>
+          <div class="top5-row-2">
+            <button class="mini-poster p4" style="height:68px; color:var(--cream); border-color:var(--gold); cursor:pointer;" onclick="setScreen('card')">#4</button>
+            <button class="mini-poster p5" style="height:68px; color:var(--cream); cursor:pointer;" onclick="setScreen('card')">#5</button>
+          </div>
+        `;
+      } else if (currentScreen === 'card') {
+        el.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <button class="lcd-back" onclick="setScreen('top5')">&lt;</button>
+            <strong style="font-family:var(--font-serif); font-size:12px;">Movie Vibe Card</strong>
+            <span style="color:var(--gold); font-size:11px;">#Vibe</span>
+          </div>
+          <div class="mini-poster p1" style="height:64px; width:64px; margin:0 auto 6px;">Poster</div>
+          <p style="text-align:center; font-size:11px; color:var(--cream-muted); margin-bottom:6px;">Drama · Crime · ★ 5.0 (16k) · 1h 50m</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:6px;">
+            <button class="lcd-btn" style="font-size:11px; padding:4px;" onclick="toggleWatch()">${watchlisted ? '✓ Watchlist' : '+ Watchlist'}</button>
+            <button class="lcd-btn" style="font-size:11px; padding:4px;" onclick="setScreen('drops')">★ Vibecheck</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+            <span>🍿 Hotstar</span>
+            <button class="lcd-back" style="border-color:var(--gold);" onclick="setScreen('drops')">Drop Review →</button>
+          </div>
+        `;
+      } else if (currentScreen === 'drops') {
+        el.innerHTML = `
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <button class="lcd-back" onclick="setScreen('card')">&lt;</button>
+            <strong style="font-family:var(--font-serif); font-size:12px;">DROPS &amp; REVIEWS</strong>
+          </div>
+          <div style="background:#f4e9d2; color:#231810; border-radius:4px; padding:8px; font-size:11px; space-y:4px;">
+            <strong>@ananya —</strong>
+            <p style="font-family:var(--font-serif); font-style:italic; margin:4px 0;">"mind blowing, just watch it".</p>
+            <p>Vibecheck: ★★★★★</p>
+            <p style="margin:4px 0;">Q: Whenever I feel little low, I watch this movie.</p>
+            <button class="lcd-back" style="color:#231810; border-color:#8b5e34;" onclick="toggleLike()">♥ ${likes} likes</button>
+          </div>
+        `;
+      } else if (currentScreen === 'profile') {
+        el.innerHTML = `
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <button class="lcd-back" onclick="setScreen('main')">&lt;</button>
+            <strong style="font-family:var(--font-serif); font-size:12px;">Profile</strong>
+          </div>
+          <p style="font-size:11px; margin-bottom:4px;">• You've got 33 likes on your drop!</p>
+          <p style="font-size:11px; margin-bottom:8px;">• Watch similar to [ ... ]?</p>
+          <div style="display:flex; flex-direction:column; gap:4px; font-size:11px;">
+            <div class="vibe-chip" style="text-align:left; padding:4px 6px;">≡ Select specific language</div>
+            <div class="vibe-chip" style="text-align:left; padding:4px 6px;">≡ My Watchlist</div>
+            <div class="vibe-chip" style="text-align:left; padding:4px 6px;">≡ Collaborations</div>
+          </div>
+        `;
+      }
+    }
+
+    function filterFlow(type) {
+      document.querySelectorAll('.cam-tab[data-flow]').forEach(b => {
+        b.classList.toggle('active', b.dataset.flow === type);
+      });
+      document.querySelectorAll('.flow-lane').forEach(l => {
+        l.style.opacity = (type === 'all' || l.dataset.lane === type) ? '1' : '0.35';
+      });
+    }
+
+    let audioCtx = null, oscs = [], soundOn = false;
+    function toggleSoundscape() {
+      soundOn = !soundOn;
+      const btn = document.getElementById('btn-sound');
+      if (soundOn) {
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const gain = audioCtx.createGain();
+          gain.gain.value = 0.03;
+          gain.connect(audioCtx.destination);
+          [110, 164.81, 220].forEach(f => {
+            const o = audioCtx.createOscillator();
+            o.type = 'sine';
+            o.frequency.value = f;
+            o.connect(gain);
+            o.start();
+            oscs.push(o);
+          });
+          oscs.push(gain);
+        } catch (e) {}
+        btn.textContent = '🔊 Soundscape: ON';
+        btn.classList.add('active');
+      } else {
+        oscs.forEach(n => { try { if (n.stop) n.stop(); n.disconnect(); } catch (e) {} });
+        oscs = [];
+        btn.textContent = '🔇 Soundscape: OFF';
+        btn.classList.remove('active');
+      }
+    }
+
+    renderCameraLcd();
+  </script>
+</body>
+</html>

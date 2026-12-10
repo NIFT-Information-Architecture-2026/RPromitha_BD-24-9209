@@ -46,3 +46,13 @@
 - **HTML5**: Semantic scaffolding with responsive layout containers.
 - **CSS3**: Custom properties for Cinematic Dark Mode (`#0A0B10`), glowing poster card effects, and editorial serif typography.
 - **JavaScript (ES6)**: State-driven filtering engine for vibes, languages, OTT platforms, watchlist drawer state, and real-time community review additions.
+
+---
+
+## 5. Visual Case Study & Vintage Aesthetic Direction
+View the interactive case study & 6-screen layouts in [case-study.html](case-study.html).
+
+- **Problem Solving:** Eliminates OTT choice paralysis, bridges the gap between cold genres and human moods, adds emotional context to star ratings, and surfaces streaming availability (`Hotstar`, etc.) directly on the card.
+- **Target Audience:** Overwhelmed everyday streamers (18–35), aesthetic cinephiles sharing "Drops," and occasion/multi-language groups (`Family Time`, `Weekend Vibe`, `Select specific language`).
+- **Design Process & Sensory Direction:** Combines **Dark Cinematic Mode**, **Editorial Serif** typography, ambient **Soundscapes**, and analog **35mm Film Parchment**, **Taped Lined Notebook Paper**, and **Retro Gold Camera** framing.
+- **User Flow:** `Main` → `Find Your Vibe` (9 Moods) or `I Don't have any specific Vibe` → `Today's Top 5 Picks` (3 + 2 grid) → `Movie Vibe Card` → `Drops & Reviews` & `Profile`.

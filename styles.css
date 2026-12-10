@@ -1,13 +1,13 @@
 /* Movie Vibe — Complete Styles with Ambient Soundscape Bar */
 :root {
-  --bg-dark: #0A0B10;
-  --bg-surface: #141622;
-  --bg-card: #1C1F30;
-  --bg-polaroid: #FBF9F5;
+  --bg-dark: #100C09;
+  --bg-surface: #1A1410;
+  --bg-card: #221A14;
+  --bg-polaroid: #F4E9D2;
   
-  --text-main: #F3F4F6;
-  --text-muted: #9CA3AF;
-  --text-dark: #111111;
+  --text-main: #F5ECD8;
+  --text-muted: #CBBBA0;
+  --text-dark: #1F1812;
   --text-gold: #E5A93C;
   --accent-neon: #FF3366;
   --accent-gold: #FFC107;
@@ -32,10 +32,9 @@
 body {
   background-color: var(--bg-dark);
   background-image: 
-    radial-gradient(circle at 15% 15%, rgba(229, 169, 60, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 85%, rgba(255, 51, 102, 0.08) 0%, transparent 40%),
-    linear-gradient(180deg, rgba(10, 11, 16, 0.94) 0%, rgba(14, 16, 24, 0.96) 100%),
-    url('assets/backgrounds/film_strip_glow.png');
+    radial-gradient(circle at 50% 40%, rgba(36, 24, 14, 0.55) 0%, rgba(10, 8, 6, 0.90) 85%),
+    linear-gradient(180deg, rgba(16, 12, 9, 0.72) 0%, rgba(20, 14, 10, 0.80) 100%),
+    url('assets/backgrounds/vintage_film_parchment.jpg');
   background-size: cover;
   background-attachment: fixed;
   background-position: center;
@@ -92,7 +91,7 @@ body {
 
 .soundscape-btn, .top-picks-btn, .watchlist-btn {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(229, 169, 60, 0.25);
   color: var(--text-main);
   padding: 0.5rem 1rem;
   border-radius: 30px;
@@ -102,6 +101,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  text-decoration: none;
+  font-size: 0.9rem;
 }
 
 .soundscape-btn.active {
@@ -134,8 +135,8 @@ body {
 
 .spiral-main-menu-card {
   position: relative;
-  background: radial-gradient(circle at center, rgba(32, 18, 10, 0.9) 0%, rgba(10, 11, 16, 0.95) 75%),
-              url('assets/backgrounds/hero_reel_burgundy.png') right bottom / cover no-repeat;
+  background: radial-gradient(circle at center, rgba(32, 18, 10, 0.85) 0%, rgba(10, 8, 6, 0.94) 75%),
+              url('assets/backgrounds/vintage_scrapbook_paper.jpg') center / cover no-repeat;
   border: 1.5px solid rgba(229, 169, 60, 0.4);
   border-radius: 28px;
   padding: 2.5rem 1.5rem;
@@ -338,12 +339,12 @@ body {
 
 .vibe-selection-card {
   position: relative;
-  background: linear-gradient(180deg, rgba(10, 11, 16, 0.72) 0%, rgba(32, 8, 18, 0.58) 50%, rgba(10, 11, 16, 0.82) 100%),
-              url('assets/backgrounds/vibe_glow_curtain.jpg') center center / cover no-repeat;
-  border: 1.5px solid rgba(255, 51, 102, 0.45);
+  background: linear-gradient(180deg, rgba(18, 13, 10, 0.78) 0%, rgba(34, 22, 14, 0.68) 50%, rgba(14, 10, 8, 0.86) 100%),
+              url('assets/backgrounds/vintage_film_parchment.jpg') center center / cover no-repeat;
+  border: 1.5px solid rgba(229, 169, 60, 0.45);
   border-radius: 24px;
   padding: 2.5rem 2rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 50px rgba(255, 51, 102, 0.3);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 40px rgba(229, 169, 60, 0.2);
   overflow: hidden;
 }
 
@@ -406,8 +407,8 @@ body {
 
 /* Backside of Vibe Choosing Options: Film Strip Glow Texture */
 .vibe-pills {
-  background: linear-gradient(135deg, rgba(20, 22, 34, 0.68) 0%, rgba(42, 12, 22, 0.58) 100%),
-              url('assets/backgrounds/film_strip_glow.png') center / cover no-repeat;
+  background: linear-gradient(135deg, rgba(22, 16, 12, 0.72) 0%, rgba(36, 22, 14, 0.65) 100%),
+              url('assets/backgrounds/vintage_film_parchment.jpg') center / cover no-repeat;
   border: 1.5px solid rgba(229, 169, 60, 0.35);
   border-radius: 20px;
   padding: 1.5rem;
@@ -520,13 +521,13 @@ body {
 
 /* Movie Vibe Card */
 .movie-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(165deg, rgba(38, 29, 22, 0.96) 0%, rgba(24, 18, 14, 0.98) 100%);
+  border: 1px solid rgba(229, 169, 60, 0.28);
   border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   position: relative;
 }
@@ -785,12 +786,32 @@ body {
 }
 
 .polaroid-card {
-  background: var(--bg-polaroid);
+  position: relative;
+  background-color: var(--bg-polaroid);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 23px,
+    rgba(139, 94, 52, 0.14) 24px
+  );
   color: var(--text-dark);
-  padding: 12px;
-  border-radius: 6px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  margin-bottom: 0.8rem;
+  padding: 14px 12px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(180, 140, 88, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  margin-bottom: 0.9rem;
+}
+
+.polaroid-card::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 64px;
+  height: 15px;
+  background: rgba(245, 232, 199, 0.55);
+  border: 1px solid rgba(200, 175, 130, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .polaroid-author {
